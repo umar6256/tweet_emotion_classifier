@@ -2,12 +2,6 @@
 
 A machine learning project that classifies text into one of six emotions — **sadness, joy, love, anger, fear, and surprise** — trained on over 400,000 labeled tweets. Built with TF-IDF feature extraction and a class-balanced LinearSVC model, with deployments on both Hugging Face Spaces and Streamlit Community Cloud.
 
-🔗 **Live Demos:**
-- Hugging Face Space: `https://huggingface.co/spaces/YOUR_USERNAME/tweet-emotion-classifier`
-- Streamlit App: `https://your-app-name.streamlit.app`
-
----
-
 ## 📌 Overview
 
 Human emotion in text is nuanced and often skewed in real-world data — some emotions (like joy and sadness) dominate everyday language, while others (like surprise) are rare. This project tackles that imbalance head-on, comparing multiple models and techniques to build a classifier that performs well across *all* emotion categories, not just the most common ones.
@@ -65,14 +59,9 @@ Balancing significantly improved recall on minority classes (love: 0.49 → 0.92
 pip install -r requirements.txt
 ```
 
-### Run locally (Streamlit)
+### Run locally
 ```bash
-streamlit run streamlit_app.py
-```
-
-### Run locally (Gradio)
-```bash
-python app.py
+streamlit run app.py
 ```
 
 ### Use the model directly in Python
@@ -96,12 +85,10 @@ print(predict_emotion("I can't believe this happened, I'm so shocked!"))
 ## 📁 Repository Structure
 
 ```
-├── app.py                          # Gradio app (Hugging Face Spaces)
-├── streamlit_app.py                # Streamlit app
+├── app.py                          # Streamlit app
 ├── requirements.txt                # Python dependencies
 ├── emotion_svc_model.joblib        # Trained LinearSVC model
 ├── tfidf_vectorizer.joblib         # Fitted TF-IDF vectorizer
-├── training_notebook.ipynb         # Full training & evaluation notebook
 └── README.md
 ```
 
@@ -110,10 +97,6 @@ print(predict_emotion("I can't believe this happened, I'm so shocked!"))
 - Fine-tune a transformer model (e.g. DistilBERT) to capture semantic context beyond keyword matching, particularly for emotions like love/fear that are currently confused with joy/sadness
 - Custom per-class weighting (softer than full `balanced`) to recover precision on love/surprise without losing recall
 - Expand deployment with a custom frontend (Next.js on Vercel) calling the hosted model API
-
-## 📄 License
-
-This project is licensed under the MIT License.
 
 ## 🙏 Acknowledgments
 
